@@ -1,6 +1,13 @@
 /* Global Color System */
 
 :root {
+  /* Brand neutrals — when design says white/black, use these (never pure #fff / #000).
+     Tailwind utilities map via @theme in globals.css; keep these in sync. */
+  --color-white: #fdfdfd;
+  --color-black: #0d0d0d;
+  --white: #fdfdfd;
+  --black: #0d0d0d;
+
   --color-light-green: #e8ffe0;
 }
 

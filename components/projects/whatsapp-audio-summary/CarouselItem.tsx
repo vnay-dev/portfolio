@@ -8,7 +8,7 @@ export function CarouselItem({ question, objective }: CarouselItemProps) {
     <div
       className="flex w-full flex-col gap-8 rounded-3xl px-6 py-8 sm:px-8 sm:py-10 md:px-10 md:py-12"
       style={{
-        backgroundColor: "#fff",
+        backgroundColor: "var(--color-white)",
         boxShadow: "0 14px 0 -8px #25d366",
       }}
     >
@@ -24,7 +24,7 @@ export function CarouselItem({ question, objective }: CarouselItemProps) {
         <div
           className="absolute rounded-md border px-3 py-1 text-[0.625rem] font-medium sm:text-xs"
           style={{
-            backgroundColor: "#fff",
+            backgroundColor: "var(--color-white)",
             borderColor: "#1c1e21",
             color: "#1c1e21",
           }}

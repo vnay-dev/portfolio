@@ -30,7 +30,7 @@ const outcomeImpactCards = [
 
 /** Dark warm gold on white meets WCAG AA; border keeps the lighter accent hue. */
 const presentationStepCoinStyle: CSSProperties = {
-  background: "rgb(255, 255, 255)",
+  background: "var(--color-white)",
   color: "rgb(92, 74, 31)",
   border: "1px solid rgb(196, 172, 116)",
   borderRadius: "6px",
@@ -206,7 +206,7 @@ export default function TDBridge() {
             <p className="body-xlarge">
               AI could generate code for UI, but without a shared system it would only reproduce the same inconsistencies faster.
             </p>
-            <div className="my-4 w-full overflow-hidden rounded-media border border-[#f5f5f5]">
+            <div className="my-4 w-full overflow-hidden rounded-media border border-white">
               <BlobImage
                 src={getTDBridgeAssetUrl("tdb_proposal.png")}
                 alt="Common questions developers ask about design systems"
@@ -398,7 +398,7 @@ export default function TDBridge() {
                   system worked. We created a documentation website that explained foundations,
                   components, guidelines, and usage patterns in simple language anyone could follow.
                 </p>
-                <div className="my-4 w-full overflow-hidden rounded-media border border-[#f5f5f5]">
+                <div className="my-4 w-full overflow-hidden rounded-media border border-white">
                   <BlobImage
                     src={getTDBridgeAssetUrl("tdb_outcome_docs_mockup.jpg")}
                     alt="Outcome & Impact"
@@ -413,7 +413,7 @@ export default function TDBridge() {
                   We built a shared component library along with a CSS foundation bundle that carried our tokens, typography, and brand styles. This meant teams no longer had to recreate the same foundations inside every new project, while designers and product owners could also use the same bundle to prototype with production-aligned styles.
                 </p>
                 <figure className="my-4 w-full">
-                  <div className="w-full overflow-hidden rounded-media border border-[#f5f5f5]">
+                  <div className="w-full overflow-hidden rounded-media border border-white">
                     <VisibilityVideo src={getTDBridgeAssetUrl("component_tokens.mp4")} aspectRatio="1896 / 988" />
                   </div>
                   <figcaption className="body-medium mt-3 text-center text-zinc-500">
@@ -432,7 +432,7 @@ export default function TDBridge() {
                   brought more consistency to how icons were used across products.
                 </p>
                 <figure className="my-4 w-full">
-                  <div className="w-full overflow-hidden rounded-media border border-[#f5f5f5]">
+                  <div className="w-full overflow-hidden rounded-media border border-white">
                     <VisibilityVideo src={getTDBridgeAssetUrl("icon_lib.mp4")} aspectRatio="1894 / 984" />
                   </div>
                   <figcaption className="body-medium mt-3 text-center text-zinc-500">
@@ -446,7 +446,7 @@ export default function TDBridge() {
                   more consistent UX.
                 </p>
                 <figure className="my-4 w-full">
-                  <div className="w-full overflow-hidden rounded-media border border-[#f5f5f5]">
+                  <div className="w-full overflow-hidden rounded-media border border-white">
                     <VisibilityVideo src={getTDBridgeAssetUrl("button_component.mp4")} aspectRatio="1894 / 984" />
                   </div>
                   <figcaption className="body-medium mt-3 text-center text-zinc-500">
@@ -454,7 +454,7 @@ export default function TDBridge() {
                   </figcaption>
                 </figure>
                 <figure className="my-4 w-full">
-                  <div className="w-full overflow-hidden rounded-media border border-[#f5f5f5]">
+                  <div className="w-full overflow-hidden rounded-media border border-white">
                     <VisibilityVideo src={getTDBridgeAssetUrl("input_field_component.mp4")} aspectRatio="1894 / 984" />
                   </div>
                   <figcaption className="body-medium mt-3 text-center text-zinc-500">

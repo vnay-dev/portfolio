@@ -32,7 +32,7 @@
 .inner-content {
   position: relative;
   background: #0f0f0f;
-  color: white;
+  color: var(--color-white);
   font-size: 16px;
   text-align: center;
   padding: 4px 8px;

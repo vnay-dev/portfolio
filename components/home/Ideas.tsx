@@ -47,7 +47,7 @@ const PROTOTYPES: PrototypeCardData[] = [
  */
 export function Ideas() {
   return (
-    <section id="ideas" className="w-full bg-[#1c1c1c]">
+    <section id="ideas" className="w-full bg-black">
       <Container>
         <div className="flex flex-col gap-8 py-16 sm:py-24 md:gap-16 md:py-32">
           <SectionHeading
