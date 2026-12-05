@@ -13,7 +13,7 @@ interface StarBorderProps {
 const StarBorder = ({
   as: Component = 'button',
   className = '',
-  color = 'white',
+  color = '#fdfdfd',
   speed = '6s',
   thickness = 1,
   children,

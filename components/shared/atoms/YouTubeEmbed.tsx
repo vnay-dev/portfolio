@@ -48,7 +48,7 @@ export function YouTubeEmbed({ videoId, title = "Prototype Video" }: YouTubeEmbe
     <div
       ref={containerRef}
       className="relative aspect-video w-full overflow-hidden rounded-media border"
-      style={{ backgroundColor: "#000", borderColor: "#1c1e21", borderWidth: "1.35px" }}
+      style={{ backgroundColor: "var(--color-black)", borderColor: "#1c1e21", borderWidth: "1.35px" }}
     >
       <MediaSkeleton isLoaded={isLoaded} />
       {shouldLoad ? (

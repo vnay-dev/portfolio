@@ -142,7 +142,7 @@ export function PrototypeCard({
                   onClick={() => setIsStoryOpen(true)}
                   aria-haspopup="dialog"
                   aria-expanded={isStoryOpen}
-                  className="group inline cursor-pointer py-2 leading-none text-neutral-200 transition-colors hover:text-white focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#1c1c1c] sm:py-0"
+                  className="group inline cursor-pointer py-2 leading-none text-neutral-200 transition-colors hover:text-white focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 focus-visible:ring-offset-2 focus-visible:ring-offset-black sm:py-0"
                 >
                   <span className="border-b border-neutral-500 pb-0.5 group-hover:border-white">
                     {storyCta}

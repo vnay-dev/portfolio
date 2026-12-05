@@ -1,5 +1,14 @@
 @import "tailwindcss";
 
+/*
+  Brand neutrals — Tailwind `white` / `black` utilities resolve here.
+  Soft off-white and soft black (never pure #fff / #000).
+*/
+@theme {
+  --color-white: #fdfdfd;
+  --color-black: #0d0d0d;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -37,6 +46,32 @@ h1 {
   font-size: 2.8125rem; /* 45px - Display Medium */
   font-weight: 400;
   line-height: 3.25rem; /* 52px */
+}
+
+/* Hero headline: must override unlayered h1 defaults (Tailwind utilities lose to them).
+   Sized so each editorial line fits as a single line from tablet up (2 lines total). */
+h1.hero-title {
+  font-size: 2.25rem; /* 36px */
+  line-height: normal;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.35), 0 4px 16px rgb(0 0 0 / 0.25);
+}
+
+@media (min-width: 640px) {
+  h1.hero-title {
+    font-size: 2.5rem; /* 40px — slightly under midpoint so both lines fit */
+  }
+}
+
+@media (min-width: 768px) {
+  h1.hero-title {
+    font-size: 3rem; /* 48px */
+  }
+}
+
+@media (min-width: 1024px) {
+  h1.hero-title {
+    font-size: 3.5rem; /* 56px — top of range without forcing a 3rd wrap */
+  }
 }
 
 h2 {
@@ -157,9 +192,9 @@ p.headline-medium {
   transform: translateX(-100%);
   background: linear-gradient(
     90deg,
-    rgba(255, 255, 255, 0) 0%,
-    rgba(255, 255, 255, 0.65) 50%,
-    rgba(255, 255, 255, 0) 100%
+    rgb(253 253 253 / 0%) 0%,
+    rgb(253 253 253 / 0.65) 50%,
+    rgb(253 253 253 / 0%) 100%
   );
   animation: media-skeleton-sweep 1.4s ease-in-out infinite;
   will-change: transform;

@@ -34,16 +34,25 @@ When working on this project, approach every task with both engineering and desi
 
 ## Mandatory Testing Rules
 
-### 1. Responsiveness Testing (REQUIRED)
+### 0. When to Test (USER-GATED — DO NOT AUTO-TEST)
+
+- **Do NOT** start, restart, or spin up a new live/dev server after finishing a task
+- **Do NOT** run Chrome MCP / browser testing automatically after every task or fix
+- After completing work: **tell the user the job is done**, briefly summarize what changed, and **ask if they need testing**
+- Only run browser/MCP tests when the user explicitly asks (e.g. says **"test"**) or reports a problem and asks you to test
+- When testing is requested: **reuse the existing live port** already running in the user's terminal (check terminals / `localhost` port in use). Do **not** kill the current server or start a second one on another port unless the user asks or no server is running at all
+
+### 1. Responsiveness Testing (WHEN USER REQUESTS TEST)
 
 - The website MUST be responsive on ALL pages
 - It should work smoothly when the browser window is resized
 - It should experience exactly the same across all devices and browsers
-- **YOU MUST TEST AND VERIFY THIS USING CHROME MCP** after every task or fix
+- **Test and verify using Chrome MCP** only after the user asks you to test
+- Navigate to the **current live URL/port** the user already has running
 
-### 2. Performance Testing (REQUIRED)
+### 2. Performance Testing (WHEN USER REQUESTS TEST)
 
-- Test and verify the performance of the website after every task or fix
+- Test and verify performance only when the user asks you to test
 - Check load times, rendering performance, and overall site speed
 - Use browser dev tools and network monitoring
 - **Check asset loading time while scrolling** - Ensure images and assets load smoothly during scroll
@@ -59,6 +68,7 @@ When working on this project, approach every task with both engineering and desi
 - Fix any issues identified by Lighthouse before committing/pushing
 - Use Chrome DevTools Lighthouse or browser MCP tools to run audits
 - Document any acceptable exceptions if scores are below threshold
+- Prefer the user's existing live server/port; do not spin up a duplicate server just for the audit
 
 ### 4. README Update (REQUIRED BEFORE PUSH)
 
@@ -78,6 +88,13 @@ When working on this project, approach every task with both engineering and desi
 - Avoid adding color palettes or complex color schemes
 - User will add colors and interaction design in later phases
 - Keep design minimal and structural during development
+
+### Brand White & Black (REQUIRED)
+- When the user says **white**, use `#FDFDFD` — never pure `#FFFFFF` / `#fff`
+- When the user says **black**, use `#0d0d0d` — never pure `#000000` / `#000`
+- Prefer Tailwind `bg-white` / `text-black` / etc. (theme tokens in `globals.css`) or `WHITE` / `BLACK` from `@/app/constants`
+- For CSS outside Tailwind, use `var(--color-white)` / `var(--color-black)` or `var(--white)` / `var(--black)`
+- Soft shadows / overlays may keep translucent `rgba(0,0,0,…)` / `rgba(255,255,255,…)` when used only for depth, not as fill colors
 
 ## Code Quality Standards
 
@@ -128,8 +145,13 @@ Before writing code, ensure:
 ## Testing Workflow
 
 1. After completing any task or fix:
-   - Start the dev server (if not running)
-   - Navigate to the page using Chrome MCP
+   - Confirm the job is done and summarize the change
+   - Ask the user if they need testing (do not auto-test)
+   - Do **not** start/restart a live server or open Chrome MCP yet
+
+2. When the user says **"test"** (or asks you to verify / reports a problem to check):
+   - Detect the **current live port** from the user's running terminal (reuse it; never spin up a duplicate)
+   - Navigate to that URL using Chrome MCP
    - Test responsiveness by resizing the browser window
    - Test on different viewport sizes (mobile, tablet, desktop)
    - Check performance metrics (load time, network requests, console errors)
@@ -141,10 +163,11 @@ Before writing code, ensure:
      - Monitor network requests during scroll
      - Test on different scroll speeds (slow, medium, fast)
    - Verify cross-browser compatibility if possible
+   - Only start a server yourself if none is running and testing was requested
 
-2. Before pushing committed work:
+3. Before pushing committed work:
    - **Update README.md** to reflect current project state
-   - Run Lighthouse audit on all pages
+   - Run Lighthouse audit on all pages (reuse existing live port)
    - Verify all scores meet thresholds (90+ recommended)
    - Fix any critical issues identified
    - Document and justify any exceptions

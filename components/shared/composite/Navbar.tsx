@@ -10,6 +10,11 @@ interface NavbarProps {
   variant?: "light" | "dark";
   /** Overlay hero/content without reserving layout space (home hero). */
   overlay?: boolean;
+  /**
+   * When false, the bar never auto-hides on scroll (useful for sticky hero stages).
+   * Defaults to true.
+   */
+  hideOnScroll?: boolean;
   /** From {@link getNavbarFeatureFlags} in a Server Component — required so SSR and hydration agree. */
   featureFlags: NavbarFeatureFlags;
 }
@@ -17,7 +22,12 @@ interface NavbarProps {
 const SCROLL_DELTA = 8;
 const TOP_OFFSET = 16;
 
-export function Navbar({ variant = "dark", overlay = false, featureFlags }: NavbarProps) {
+export function Navbar({
+  variant = "dark",
+  overlay = false,
+  hideOnScroll = true,
+  featureFlags,
+}: NavbarProps) {
   const { hideHamburger, showAboutMe } = featureFlags;
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isNavVisible, setIsNavVisible] = useState(true);
@@ -38,6 +48,11 @@ export function Navbar({ variant = "dark", overlay = false, featureFlags }: Navb
   }, [isMenuOpen, hideHamburger]);
 
   useEffect(() => {
+    if (!hideOnScroll) {
+      setIsNavVisible(true);
+      return;
+    }
+
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (prefersReducedMotion) return;
 
@@ -71,7 +86,7 @@ export function Navbar({ variant = "dark", overlay = false, featureFlags }: Navb
     return () => {
       window.removeEventListener("scroll", onScroll);
     };
-  }, [isMenuOpen]);
+  }, [isMenuOpen, hideOnScroll]);
 
   type NavItem = { label: string; href: string; external?: boolean };
 
@@ -111,7 +126,7 @@ export function Navbar({ variant = "dark", overlay = false, featureFlags }: Navb
   const mobileMenuBg = variant === "light" ? "bg-white" : "bg-white";
   const mobileMenuText = variant === "light" ? "text-gray-900" : "text-gray-600";
 
-  const desktopNavLinkClass = `body-medium relative ${textColor} transition-colors after:absolute after:-bottom-1 after:left-0 after:h-[1.4px] after:w-0 ${variant === "light" ? "after:bg-black" : "after:bg-white"} after:transition-all after:duration-300 hover:after:w-full`;
+  const desktopNavLinkClass = `body-large relative ${textColor} transition-colors after:absolute after:-bottom-1 after:left-0 after:h-[1.4px] after:w-0 ${variant === "light" ? "after:bg-black" : "after:bg-white"} after:transition-all after:duration-300 hover:after:w-full`;
 
   const renderNavLink = (item: NavItem) => {
     if (item.external) {
